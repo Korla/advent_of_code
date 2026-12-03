@@ -73,23 +73,9 @@ public static class VectorExtensions
     public static Vector Divide(this Vector vector, int scale) => new(vector.X / scale, vector.Y / scale);
     public static Vector Modulo(this Vector vector, Vector other) => new(vector.X % other.X, vector.Y % other.Y);
 
-    public static Vector Rotate(this Vector vector)
-    {
-        if (vector == Vector.Up) return Vector.Right;
-        if (vector == Vector.Right) return Vector.Down;
-        if (vector == Vector.Down) return Vector.Left;
-        if (vector == Vector.Left) return Vector.Up;
-        throw new Exception("Invalid vector");
-    }
+    public static Vector Rotate(this Vector vector) => new(vector.Y, -vector.X);
 
-    public static Vector RotateACW(this Vector vector)
-    {
-        if (vector == Vector.Up) return Vector.Left;
-        if (vector == Vector.Right) return Vector.Up;
-        if (vector == Vector.Down) return Vector.Right;
-        if (vector == Vector.Left) return Vector.Down;
-        throw new Exception("Invalid vector");
-    }
+    public static Vector RotateACW(this Vector vector) => new(-vector.Y, vector.X);
 
     public static LongVector Add(this LongVector vector, LongVector other) =>
         vector with { X = vector.X + other.X, Y = vector.Y + other.Y };
