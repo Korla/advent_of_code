@@ -1,0 +1,3 @@
+Seed: gwcsktvn
+Password start: 1573
+Password length: 16
