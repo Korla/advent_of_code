@@ -2,7 +2,7 @@
 
 public class Dijkstra<T> where T : notnull
 {
-    public Func<T, List<T>> neighbors;
+    public Func<T, IEnumerable<T>> neighbors;
     public Func<T, bool> target;
     public Func<T, bool> valid;
     public Func<T, int> weight;
@@ -26,7 +26,7 @@ public class Dijkstra<T> where T : notnull
 
             foreach (var neighbor in neighbors(cell))
             {
-                if (!valid(neighbor)) continue;
+                if (!valid(neighbor) && !cell.Equals(neighbor)) continue;
                 var newScore = current + weight(neighbor);
                 if (!seen.Contains(neighbor)) queue.Enqueue(neighbor, newScore);
                 var distanceToNeighbor = dist.TryGetValue(neighbor, out var d) ? d : int.MaxValue;
